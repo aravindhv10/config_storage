@@ -7,10 +7,10 @@
     firefox.enable = true;
     virt-manager.enable = true;
 
-    niri = {
-      enable = true;
-      package = unstable.niri;
-    };
+    # niri = {
+    #   enable = true;
+    #   package = unstable.niri;
+    # };
 
     # hyprland = {
     #   enable = false;
