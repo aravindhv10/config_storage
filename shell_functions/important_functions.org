@@ -1075,7 +1075,7 @@
       && adown \
           'https://sh.rustup.rs' \
           'rustup.rs' \
-          '8b854962ca5f69032a9bb98317baa2a0b75ae773c351bb6867931eb01b0ce4c5d1778f22a348ed0528a1713de3374c41f00d2bcfcdbdfd7717c07249b7d31828' \
+          '8461455eea471a37fdc60984ec11ca1de03c4d28952adb6ac5ea638f1aad9897484c8eb6deb9d87cff5e1d33c3a4ae6b78600cc01c006b64b7807d8d902eee7b' \
           "${HOME}/rustup-init.sh" \
       && cd "${HOME}" \
       && chmod +x 'rustup-init.sh' \
