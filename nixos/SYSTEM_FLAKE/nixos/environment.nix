@@ -107,9 +107,11 @@
     alejandra
     aria2
     atuin
+    awww
     bat
     bottom
     brightnessctl
+    btop
     byobu
     clapboard
     delta
@@ -152,7 +154,6 @@
     spice-gtk
     squashfsTools
     starship
-    awww
     television
     texlab
     texstudio
