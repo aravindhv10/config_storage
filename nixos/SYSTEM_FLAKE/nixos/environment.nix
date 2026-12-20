@@ -152,7 +152,7 @@
     spice-gtk
     squashfsTools
     starship
-    swww
+    awww
     television
     texlab
     texstudio
