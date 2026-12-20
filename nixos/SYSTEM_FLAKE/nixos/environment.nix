@@ -139,6 +139,7 @@
     ollama-vulkan
     openblas
     openblas.dev
+    opencode
     opencv4
     pdf2svg
     procs
