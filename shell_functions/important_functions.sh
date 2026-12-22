@@ -558,6 +558,7 @@ get_rust_packages_standard(){
     get_helix_editor
     # get_repo 'https://github.com/chmln/sd.git' ; git checkout 'tags/v1.0.0' ; get_rust_package 'https://github.com/chmln/sd.git'
 
+    get_rust_package 'https://github.com/MasuRii/RustDupe'
     get_rust_package 'https://github.com/nushell/nushell.git'
     get_rust_package 'https://github.com/rustfs/rustfs.git'
     get_rust_package 'https://github.com/BurntSushi/ripgrep.git'
