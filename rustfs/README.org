@@ -37,6 +37,19 @@ podman network create app_net
   exit '0'
 #+end_src
 
+* notifications.json
+#+begin_src conf :mkdirp yes :tangle ./notifications.json
+{
+  "QueueConfigurations": [
+    {
+      "Id": "surrealdb-all",
+      "QueueArn": "arn:rustfs:sqs:us-east-1:primary:webhook",
+      "Events": ["s3:ObjectCreated:*", "s3:ObjectRemoved:*"]
+    }
+  ]
+}
+#+end_src
+
 * Test aws cli
 #+begin_src sh :shebang #!/bin/sh :results output :mkdirp yes :tangle ./test.sh
   aws --endpoint-url 'http://127.0.0.1:8100' s3 mb 's3://testing'
