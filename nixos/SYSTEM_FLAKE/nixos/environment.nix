@@ -950,6 +950,7 @@
   ];
   extraPackages = with inputs; [
     deb_mirror.packages.${pkgs.system}.default
+    mitos.packages.${pkgs.system}.default
     thorium.packages.${pkgs.system}.thorium-avx2
   ];
 in {

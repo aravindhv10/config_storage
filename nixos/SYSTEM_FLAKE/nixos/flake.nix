@@ -5,6 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     deb_mirror.url = "github:aravindhv10/deb_mirror";
+    mitos.url = "github:mitos-editor/mitos";
     thorium.url = "github:Rishabh5321/custom-packages-flake";
     # helixgit.url = "github:helix-editor/helix";
   };
