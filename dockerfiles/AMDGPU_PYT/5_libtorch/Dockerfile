@@ -4,7 +4,7 @@ RUN \
     echo 'START pytorch' \
     && . "${VIRTUAL_ENV}/bin/activate" \
     && uv pip install \
-        '--extra-index-url' 'https://download.pytorch.org/whl/rocm10.0' \
+        '--extra-index-url' 'https://download.pytorch.org/whl/rocm10.2' \
             'torch' \
             'torchvision' \
             'torchao' \

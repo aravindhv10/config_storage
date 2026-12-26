@@ -558,6 +558,7 @@ get_rust_packages_standard(){
     get_helix_editor
     # get_repo 'https://github.com/chmln/sd.git' ; git checkout 'tags/v1.0.0' ; get_rust_package 'https://github.com/chmln/sd.git'
 
+    get_rust_package 'https://github.com/MasuRii/RustDupe'
     get_rust_package 'https://github.com/nushell/nushell.git'
     get_rust_package 'https://github.com/rustfs/rustfs.git'
     get_rust_package 'https://github.com/BurntSushi/ripgrep.git'
@@ -634,7 +635,7 @@ INSTALL_ZST_ZRCHIVE () {
 }
 
 INSTALL_ALL_GOOD_PACKAGES () {
-    INSTALL_ZST_ZRCHIVE '1840e13a8ec33e6cd7739c6bbdd18eb5e34db9bcbf1a52014102567ff6b2e6b7e5f48af70e39ff9c89d164589acd8bdc94ca9c1fc9d04da2b9b21139ca9a2d58' 'STATIC_ZIG_RUST'
+    INSTALL_ZST_ZRCHIVE '1be52f91a28dcd64bd9084e0203dbc4ecbc6a6cab300611f9b27565bb1b64653e177d576ba8428028dc36da99f96ff9d18bf50db929119047dae011c1245eeda' 'STATIC_ZIG_RUST'
 
     INSTALL_ZST_ZRCHIVE '2a48e48ce3e0d36a5f0a7d540e938e30294a5dd821b0201b5a897d31ed0e777c1028b7e33d79d90898c828b2ed7ab730559a32a78a0a87c5da222a18f183b08f' 'mitos'
 
