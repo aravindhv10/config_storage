@@ -26,6 +26,8 @@ DECOMPRESS_FILE_ZSTD () {
 INSTALL_FOLDER () {
     mkdir -pv -- '/usr/local/'
     cp -aspf -- "$('realpath' '--' "${1}/bin")" '/usr/local/'
+    test -e "${1}/exe" && cp -aspf -- "$('realpath' '--' "${1}/exe")" '/usr/local/'
+    test -e "${1}/lib64" && cp -aspf -- "$('realpath' '--' "${1}/lib64")" '/usr/local/'
 }
 
 P_PROCESS_PYTHON () {
