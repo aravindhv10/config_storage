@@ -1,5 +1,7 @@
 README.org
 
+run.sh
+
 GIT/add.sh
 GIT/add.txt
 GIT/commit_and_push.sh
