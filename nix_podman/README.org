@@ -1,8 +1,13 @@
 #+begin_src sh :shebang #!/bin/sh :results output :mkdirp yes :tangle ./run.sh
-  'podman' 'run'                   \
-      '-it' '--rm'                 \
-      'docker.io/nixos/nix:latest' \
+  cd "$('dirname' -- "${0}")"
+
+  exec 'podman' 'run'                   \
+      '-it' '--rm'                      \
+      '-v' "$(realpath .):/work"        \
+      'docker.io/nixos/nix:latest'      \
   ;
+
+  exit '0'
 #+end_src
 
 * Main script to manage git stuff
