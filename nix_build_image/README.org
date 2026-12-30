@@ -2,8 +2,7 @@
 
 ** Main Dockerfile
 #+begin_src conf :mkdirp yes :tangle ./Dockerfile
-  FROM docker.io/nixos/nix
-  RUN nix-channel --update
+  FROM docker.io/nixos/nix:latest
 #+end_src
 
 ** Build script
@@ -13,53 +12,90 @@
 #+end_src
 
 ** run script
+The atuin-data volume keeps the shell history between runs.
 #+begin_src sh :shebang #!/bin/sh :results output :mkdirp yes :tangle ./run_container.sh
   cd "$('dirname' -- "${0}")"
   podman run \
       '--rm' \
       '--interactive' \
       '--tty' \
+      -e 'COLORTERM=truecolor' \
       -v "$(realpath .):/data" \
       -v "$(realpath "${HOME}/GITHUB"):/root/GITHUB" \
-      'nixbuilder' \
-      'bash' ;
+      -v 'atuin-data:/root/.local/share/atuin' \
+      'nixbuilder' ;
 #+end_src
 
 * Important configs
 #+begin_src conf :mkdirp yes :tangle ./Dockerfile
   USER root
   ENV HOME=/root
+  ENV LANG=C.UTF-8
+  ENV NIX_CONFIG="experimental-features = nix-command flakes"
   WORKDIR /root
 #+end_src
 
-* The nix shell
-
-** Copy the code to docker and run
-#+begin_src conf :mkdirp yes :tangle ./Dockerfile
-  COPY shell.nix /root/shell.nix
-#+end_src
+* The nix flake
 
 ** Actual code
-#+begin_src conf :mkdirp yes :tangle ./shell.nix
-  {pkgs ? import <nixpkgs> {}}: let
-    mylist = with pkgs; [
-      cargo
-      cargo-zigbuild
-      git
-      rustc
-      rustup
-      zig
-    ];
-  in (pkgs.mkShell {
-    name = "good_rust_zig_env";
-    packages = mylist;
-    runScript = "ls";
-  })
+nixpkgs follows the revision locked by mitos, so its Rust version is new enough.
+Use mitos/main instead of mitos/stable for unreleased changes, or a tag to pin.
+#+begin_src conf :mkdirp yes :tangle ./flake.nix
+  {
+    description = "zsh, atuin and the mitos editor";
+
+    inputs = {
+      mitos.url = "github:mitos-editor/mitos/stable";
+      nixpkgs.follows = "mitos/nixpkgs";
+    };
+
+    outputs = { self, nixpkgs, mitos }: let
+      systems = [ "x86_64-linux" "aarch64-linux" ];
+    in {
+      packages = nixpkgs.lib.genAttrs systems (system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+        mylist = [
+          pkgs.atuin
+          pkgs.git
+          pkgs.zsh
+          mitos.packages.${system}.default
+        ];
+      in {
+        default = pkgs.buildEnv {
+          name = "zsh_atuin_mitos_env";
+          paths = mylist;
+          pathsToLink = [ "/bin" "/share" ];
+        };
+      });
+    };
+  }
 #+end_src
 
-** Try running to ensure dependencies are cached
+** Copy the code to docker and build
 #+begin_src conf :mkdirp yes :tangle ./Dockerfile
-  RUN nix-shell
+  COPY flake.nix /root/env/flake.nix
+  RUN nix build 'path:/root/env' --out-link /opt/env
+  ENV PATH="/opt/env/bin:${PATH}"
+  ENV SHELL=/opt/env/bin/zsh
+  ENV EDITOR=ms
+#+end_src
+
+* The zsh config
+
+** Actual code
+#+begin_src conf :mkdirp yes :tangle ./zshrc
+  fpath=(/opt/env/share/zsh/site-functions $fpath)
+  autoload -Uz compinit && compinit
+  bindkey -e
+  PROMPT='%F{cyan}nix%f:%F{blue}%~%f %# '
+  eval "$(atuin init zsh)"
+#+end_src
+
+** Copy to docker, check the programs and start zsh
+#+begin_src conf :mkdirp yes :tangle ./Dockerfile
+  COPY zshrc /root/.zshrc
+  RUN zsh --version && atuin --version && ms --version
+  CMD ["/opt/env/bin/zsh"]
 #+end_src
 
 * Main script to manage git stuff
